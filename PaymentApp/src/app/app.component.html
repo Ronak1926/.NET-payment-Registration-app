@@ -1,0 +1,45 @@
+<div class="min-h-screen bg-background text-foreground">
+  <div class="border-b border-border bg-card/60 backdrop-blur">
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4">
+      <div class="min-w-0">
+        <div class="truncate text-sm font-medium">Payment App</div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a
+          *ngIf="auth.isLoggedIn"
+          routerLink="/deleted"
+          class="inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          Deleted
+        </a>
+
+        <button
+          *ngIf="auth.isLoggedIn"
+          type="button"
+          (click)="logout()"
+          class="inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          Logout
+        </button>
+
+        <button
+          type="button"
+          (click)="toggleTheme()"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background text-foreground shadow-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          [attr.aria-label]="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+        >
+          <span
+            nz-icon
+            [nzType]="isDark ? 'bulb' : 'bulb'"
+            [nzTheme]="isDark ? 'fill' : 'outline'"
+          ></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto w-full max-w-6xl px-4 py-10">
+    <router-outlet></router-outlet>
+  </div>
+</div>

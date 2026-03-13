@@ -1,0 +1,126 @@
+<div class="mb-8 rounded-xl border border-border bg-card p-6 shadow-sm">
+  <div class="flex flex-col gap-1">
+    <h1 class="text-2xl font-semibold tracking-tight">Payment Detail Register</h1>
+    <p class="text-sm text-muted-foreground">Create, edit, and manage saved payment details.</p>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+  <div class="rounded-xl border border-border bg-card p-6 shadow-sm">
+    <ng-container *ngIf="mode === 'details'; else payForm">
+      <div class="mb-4">
+        <h2 class="text-base font-medium">Details</h2>
+        <p class="text-sm text-muted-foreground">Add a new card or update an existing one.</p>
+      </div>
+      <app-payment-detail-form />
+    </ng-container>
+
+    <ng-template #payForm>
+      <div class="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-base font-medium">Make payment</h2>
+          <p class="text-sm text-muted-foreground">Enter card number and amount to pay.</p>
+        </div>
+        <button
+          type="button"
+          class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-card px-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          (click)="backToDetails()"
+        >
+          Back
+        </button>
+      </div>
+
+      <div *ngIf="selectedForPayment" class="space-y-4">
+        <div class="rounded-lg border border-border bg-background p-4">
+          <div class="text-sm font-medium">Selected card</div>
+          <div class="mt-1 text-sm text-muted-foreground">{{ selectedForPayment.cardOwnerName }}</div>
+          <div class="mt-1 text-sm text-muted-foreground">{{ selectedForPayment.cardNumber }}</div>
+          <div class="mt-1 text-sm">Balance: {{ selectedForPayment.balance }}</div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-medium">Card Number (must match)</label>
+          <input
+            class="h-11 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+            type="text"
+            minlength="16"
+            maxlength="16"
+            [(ngModel)]="confirmCardNumber"
+            name="confirmCardNumber"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-medium">Amount</label>
+          <input
+            class="h-11 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+            type="number"
+            min="0.01"
+            step="0.01"
+            [(ngModel)]="amount"
+            name="amount"
+          />
+        </div>
+
+        <p *ngIf="paymentError" class="text-sm text-destructive">{{ paymentError }}</p>
+
+        <button
+          type="button"
+          class="inline-flex h-11 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          [disabled]="isPaying"
+          (click)="submitPayment()"
+        >
+          {{ isPaying ? 'Paying...' : 'Pay' }}
+        </button>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="rounded-xl border border-border bg-card p-6 shadow-sm">
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <div>
+        <h2 class="text-base font-medium">Saved records</h2>
+        <p class="text-sm text-muted-foreground">Click a row to edit.</p>
+      </div>
+      <div class="text-sm text-muted-foreground">{{ service.list.length }} item(s)</div>
+    </div>
+
+    <div class="space-y-3">
+      <div
+        class="group flex cursor-pointer items-start justify-between gap-4 rounded-lg border border-border bg-background p-4 transition-colors hover:bg-accent"
+        *ngFor="let pd of service.list"
+        (click)="populateForm(pd)"
+      >
+        <div class="min-w-0 flex-1">
+          <div class="truncate font-medium">{{pd.cardOwnerName}}</div>
+          <div class="mt-1 text-sm text-muted-foreground">{{pd.cardNumber}}</div>
+          <div class="mt-1 text-sm">{{pd.expirationDate}}</div>
+          <div class="mt-1 text-sm">Balance: {{pd.balance}}</div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-card px-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            (click)="$event.stopPropagation(); startPayment(pd)"
+          >
+            Make payment
+          </button>
+
+          <button
+            type="button"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-destructive hover:text-white"
+            (click)="$event.stopPropagation(); onDelete(pd.paymentDetailId)"
+            aria-label="Delete"
+          >
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="service.list.length === 0" class="rounded-lg border border-dashed border-border p-10 text-center">
+        <div class="text-sm text-muted-foreground">No records yet. Add your first one on the left.</div>
+      </div>
+    </div>
+  </div>
+</div>

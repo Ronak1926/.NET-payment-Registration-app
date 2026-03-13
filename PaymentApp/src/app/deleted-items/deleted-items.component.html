@@ -1,0 +1,58 @@
+<div class="mb-6 flex items-start justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight">Deleted items</h1>
+    <p class="text-sm text-muted-foreground">Restore records or delete them permanently.</p>
+  </div>
+
+  <button
+    type="button"
+    class="inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    (click)="refresh()"
+  >
+    Refresh
+  </button>
+</div>
+
+<div class="rounded-xl border border-border bg-card p-6 shadow-sm">
+  <div *ngIf="isLoading" class="text-sm text-muted-foreground">Loading...</div>
+
+  <div *ngIf="!isLoading" class="space-y-3">
+    <div
+      *ngFor="let pd of service.deletedList"
+      class="flex items-start justify-between gap-4 rounded-lg border border-border bg-background p-4"
+    >
+      <div class="min-w-0 flex-1">
+        <div class="truncate font-medium">{{ pd.cardOwnerName }}</div>
+        <div class="mt-1 text-sm text-muted-foreground">{{ pd.cardNumber }}</div>
+        <div class="mt-1 text-sm">{{ pd.expirationDate }}</div>
+        <div class="mt-1 text-sm">Balance: {{ pd.balance }}</div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:opacity-90"
+          (click)="restore(pd.paymentDetailId)"
+        >
+          Restore
+        </button>
+
+        <button
+          type="button"
+          class="inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-destructive hover:text-white"
+          (click)="hardDelete(pd.paymentDetailId)"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="service.deletedList.length === 0" class="rounded-lg border border-dashed border-border p-10 text-center">
+      <div class="text-sm text-muted-foreground">No deleted records.</div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-6">
+  <a class="text-sm underline" routerLink="/">Back to app</a>
+</div>

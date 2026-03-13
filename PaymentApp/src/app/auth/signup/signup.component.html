@@ -1,0 +1,75 @@
+<div class="mx-auto w-full max-w-md">
+  <div class="rounded-xl border border-border bg-card p-6 shadow-sm">
+    <div class="mb-6">
+      <h1 class="text-2xl font-semibold tracking-tight">Sign up</h1>
+      <p class="text-sm text-muted-foreground">Create an account to save and manage your cards.</p>
+    </div>
+
+    <form #form="ngForm" (ngSubmit)="submit(form)" class="space-y-4" autocomplete="off" novalidate>
+      <div class="space-y-2">
+        <label class="text-sm font-medium">Name</label>
+        <input
+          class="h-11 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+          type="text"
+          name="name"
+          [(ngModel)]="name"
+          #nameCtrl="ngModel"
+          required
+          maxlength="100"
+        />
+        <p *ngIf="submitted && nameCtrl.invalid" class="text-xs text-destructive">Name is required.</p>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-sm font-medium">Email</label>
+        <input
+          class="h-11 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          #emailCtrl="ngModel"
+          required
+        />
+        <p *ngIf="submitted && emailCtrl.invalid" class="text-xs text-destructive">Valid email is required.</p>
+        <p *ngIf="serverError" class="text-xs text-destructive">{{ serverError }}</p>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-sm font-medium">Password</label>
+        <div class="relative">
+          <input
+            class="h-11 w-full rounded-md border border-input bg-background px-3 pr-11 text-sm shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            #passwordCtrl="ngModel"
+            minlength="6"
+            required
+          />
+          <button
+            type="button"
+            class="absolute right-0 top-0 inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground"
+            (click)="showPassword = !showPassword"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+          >
+            <span nz-icon [nzType]="showPassword ? 'eye-invisible' : 'eye'"></span>
+          </button>
+        </div>
+        <p *ngIf="submitted && passwordCtrl.invalid" class="text-xs text-destructive">Password must be at least 6 characters.</p>
+      </div>
+
+      <button
+        type="submit"
+        class="inline-flex h-11 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Creating...' : 'Create account' }}
+      </button>
+
+      <div class="text-center text-sm text-muted-foreground">
+        Already have an account?
+        <a class="text-foreground underline" routerLink="/login">Sign in</a>
+      </div>
+    </form>
+  </div>
+</div>
